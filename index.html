@@ -1,0 +1,1966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="An accessible, interactive BTEC Level 3 Sport Unit A careers revision and portfolio hub." />
+  <meta name="theme-color" content="#0f172a" />
+  <title>BTEC Level 3 Sport — Unit A Careers Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            accessible: ['"Atkinson Hyperlegible"', 'Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base & Accessibility Custom Properties */
+    :root {
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-soft: #e2e8f0;
+      --font-scale: 1;
+      --letter-space: 0em;
+      --word-space: 0em;
+      --line-height-val: 1.6;
+    }
+
+    html {
+      font-size: calc(16px * var(--font-scale));
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      letter-spacing: var(--letter-space);
+      word-spacing: var(--word-space);
+      line-height: var(--line-height-val);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Dyslexia-Friendly Spacing & Font Mode */
+    body.dyslexia-mode {
+      font-family: 'Atkinson Hyperlegible', 'Inter', system-ui, sans-serif;
+      --letter-space: 0.035em;
+      --word-space: 0.1em;
+      --line-height-val: 1.85;
+    }
+
+    /* High Contrast Mode */
+    body.high-contrast {
+      --bg-page: #090d16;
+      --bg-surface: #111827;
+      --bg-subtle: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --border-soft: #475569;
+    }
+
+    body.high-contrast .card-surface {
+      background-color: #111827 !important;
+      color: #f8fafc !important;
+      border-color: #64748b !important;
+    }
+
+    body.high-contrast .subtle-surface {
+      background-color: #1e293b !important;
+      color: #f1f5f9 !important;
+      border-color: #475569 !important;
+    }
+
+    body.high-contrast .muted-text {
+      color: #cbd5e1 !important;
+    }
+
+    body.high-contrast input,
+    body.high-contrast textarea,
+    body.high-contrast select {
+      background-color: #0f172a !important;
+      color: #f8fafc !important;
+      border-color: #94a3b8 !important;
+    }
+
+    /* Strong keyboard focus rings for accessibility */
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible {
+      outline: 3px solid #2563eb;
+      outline-offset: 2px;
+    }
+
+    body.high-contrast button:focus-visible,
+    body.high-contrast input:focus-visible,
+    body.high-contrast textarea:focus-visible {
+      outline: 3px solid #facc15;
+      outline-offset: 2px;
+    }
+
+    /* Custom Scrollbar for horizontal tabs on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Print Styles for Portfolio Report View */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 14mm;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 11pt !important;
+        line-height: 1.45 !important;
+        letter-spacing: normal !important;
+        word-spacing: normal !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-only-block {
+        display: block !important;
+      }
+
+      .print-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-blue-200 selection:text-blue-950">
+
+  <!-- Skip to Main Content Link for Keyboard & Screen Reader Users -->
+  <a
+    href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-xl focus:bg-blue-700 focus:text-white focus:font-semibold focus:shadow-lg"
+  >
+    Skip to main learning content
+  </a>
+
+  <!-- Top Accessibility & Learner Bar -->
+  <header class="no-print sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur card-surface">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand / Qualification Identity -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center shrink-0 shadow-sm" aria-hidden="true">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-blue-100 text-blue-900">
+                BTEC Level 3
+              </span>
+              <span class="text-xs font-semibold text-slate-500 muted-text">
+                Unit A: Careers in Sport &amp; Active Leisure
+              </span>
+            </div>
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight truncate">
+              Sport &amp; Active Leisure Careers Hub
+            </h1>
+          </div>
+        </div>
+
+        <!-- Accessibility Controls & Portfolio Report Trigger -->
+        <div class="flex items-center gap-2 flex-wrap" role="group" aria-label="Accessibility and Portfolio Controls">
+          <button
+            type="button"
+            id="toggle-large-text"
+            aria-pressed="false"
+            class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-800 subtle-surface transition flex items-center gap-1.5 min-h-[40px]"
+            title="Increase or reset text size"
+          >
+            <span class="font-bold">A+</span>
+            <span>Larger Text</span>
+          </button>
+
+          <button
+            type="button"
+            id="toggle-dyslexia"
+            aria-pressed="false"
+            class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-800 subtle-surface transition flex items-center gap-1.5 min-h-[40px]"
+            title="Toggle dyslexia-friendly font and spacing"
+          >
+            <span>Spacing</span>
+          </button>
+
+          <button
+            type="button"
+            id="toggle-contrast"
+            aria-pressed="false"
+            class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-800 subtle-surface transition flex items-center gap-1.5 min-h-[40px]"
+            title="Toggle high contrast dark theme"
+          >
+            <span>Contrast</span>
+          </button>
+
+          <button
+            type="button"
+            id="open-report-btn"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 hover:bg-slate-800 text-white shadow-sm transition flex items-center gap-1.5 min-h-[40px]"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            <span>Portfolio Report</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main id="main-content" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- Learner Profile & Real-Time Progress Summary Banner -->
+    <section
+      aria-label="Learner Profile and Overall Progress"
+      class="no-print rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 shadow-sm card-surface"
+    >
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+        <!-- Learner Details Inputs -->
+        <div class="lg:col-span-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 muted-text">
+              Learner Profile
+            </h2>
+            <span id="save-indicator" class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
+              Saved locally
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="learner-name-input" class="block text-xs font-semibold mb-1">
+                Your Name
+              </label>
+              <input
+                id="learner-name-input"
+                type="text"
+                placeholder="e.g. Jordan Taylor"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium focus:bg-white transition"
+              />
+            </div>
+            <div>
+              <label for="learner-id-input" class="block text-xs font-semibold mb-1">
+                Learner ID / Group
+              </label>
+              <input
+                id="learner-id-input"
+                type="text"
+                placeholder="e.g. L3S-104 / Group A"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium focus:bg-white transition"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Overall Progress & Mastery -->
+        <div class="lg:col-span-5 space-y-2.5">
+          <div class="flex items-baseline justify-between gap-2">
+            <div>
+              <span class="text-sm font-bold uppercase tracking-wider text-slate-500 muted-text">
+                Unit A Progress
+              </span>
+              <div class="flex items-baseline gap-2 mt-0.5">
+                <span id="overall-percent" class="text-2xl sm:text-3xl font-extrabold">0%</span>
+                <span id="overall-fraction" class="text-xs sm:text-sm font-medium text-slate-600 muted-text">
+                  0 / 20 questions answered
+                </span>
+              </div>
+            </div>
+            <div class="text-right">
+              <span class="text-xs font-semibold text-slate-500 muted-text block">Accuracy</span>
+              <span id="overall-accuracy" class="text-lg font-extrabold text-blue-700">—</span>
+            </div>
+          </div>
+
+          <div class="w-full h-3.5 rounded-full bg-slate-200 overflow-hidden" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overall-progress-bar">
+            <div id="overall-progress-fill" class="h-full bg-blue-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Badges & Reset -->
+        <div class="lg:col-span-2 flex lg:flex-col items-center lg:items-end justify-between gap-2">
+          <div class="text-left lg:text-right">
+            <span class="text-xs font-semibold text-slate-500 muted-text block">Badges Earned</span>
+            <span id="badge-count-label" class="text-lg font-extrabold text-amber-600">0 / 6</span>
+          </div>
+
+          <button
+            type="button"
+            id="reset-progress-btn"
+            class="px-3 py-2 rounded-xl text-xs font-semibold border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-800 transition min-h-[38px]"
+          >
+            Reset / New Learner
+          </button>
+        </div>
+      </div>
+
+      <!-- Inline Confirmation Bar for Reset (No browser alert/confirm) -->
+      <div
+        id="reset-confirm-bar"
+        class="hidden mt-4 p-3.5 rounded-xl bg-rose-50 border border-rose-200 flex flex-wrap items-center justify-between gap-3"
+        role="alert"
+      >
+        <p class="text-sm font-semibold text-rose-900">
+          Reset all saved answers, badges, and notes for a new learner? This cannot be undone.
+        </p>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            id="confirm-reset-btn"
+            class="px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-700 hover:bg-rose-800 text-white transition"
+          >
+            Yes, Reset Progress
+          </button>
+          <button
+            type="button"
+            id="cancel-reset-btn"
+            class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 transition"
+          >
+            Cancel
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 Color-Coded Curriculum Module Selector Cards -->
+    <section aria-label="Curriculum Modules" class="no-print">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-base sm:text-lg font-extrabold tracking-tight">
+          Choose a Unit A Topic Module
+        </h2>
+        <span class="text-xs font-semibold text-slate-500 muted-text hidden sm:inline">
+          5 Modules • Revision Cards + Scenario &amp; Exam Practice
+        </span>
+      </div>
+
+      <div
+        id="module-cards-grid"
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5"
+        role="tablist"
+        aria-label="Unit A Modules"
+      >
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- Active Module Workspace -->
+    <section
+      id="active-module-workspace"
+      aria-live="polite"
+      class="no-print rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden card-surface"
+    >
+      <!-- Dynamic Module Header & View Switcher -->
+      <div id="module-header-banner" class="p-5 sm:p-6 border-b border-slate-200">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <!-- Sub-navigation inside active module: Revision Cards vs Practice Questions vs Portfolio Notes -->
+      <div class="px-5 sm:px-6 pt-4 border-b border-slate-200 bg-slate-50/70 subtle-surface flex gap-2 overflow-x-auto no-scrollbar" role="tablist" aria-label="Module Activities">
+        <button
+          type="button"
+          role="tab"
+          id="tab-revision"
+          aria-selected="true"
+          data-subtab="revision"
+          class="subtab-btn px-4 py-2.5 rounded-t-xl text-sm font-bold border-t border-x border-transparent transition whitespace-nowrap min-h-[44px]"
+        >
+          1. Revision Cards &amp; Key Terms
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-quiz"
+          aria-selected="false"
+          data-subtab="quiz"
+          class="subtab-btn px-4 py-2.5 rounded-t-xl text-sm font-bold border-t border-x border-transparent transition whitespace-nowrap min-h-[44px]"
+        >
+          2. Practice &amp; Scenario Questions
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-notes"
+          aria-selected="false"
+          data-subtab="notes"
+          class="subtab-btn px-4 py-2.5 rounded-t-xl text-sm font-bold border-t border-x border-transparent transition whitespace-nowrap min-h-[44px]"
+        >
+          3. Portfolio Reflection Note
+        </button>
+      </div>
+
+      <!-- Subtab Panels -->
+      <div class="p-5 sm:p-6">
+        <!-- Panel 1: Revision Cards -->
+        <div id="panel-revision" class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-lg font-extrabold">Student-Friendly Revision Notes</h3>
+              <p class="text-sm text-slate-600 muted-text">
+                Read each revision card and mark cards as reviewed to reinforce key BTEC Level 3 concepts.
+              </p>
+            </div>
+            <span id="cards-reviewed-counter" class="text-xs font-bold px-3 py-1.5 rounded-full bg-slate-100 text-slate-800 subtle-surface">
+              0 / 0 cards reviewed
+            </span>
+          </div>
+
+          <div id="revision-cards-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Populated dynamically via JS -->
+          </div>
+
+          <div class="pt-2 flex justify-end">
+            <button
+              type="button"
+              id="go-to-quiz-btn"
+              class="px-5 py-3 rounded-xl text-sm font-bold bg-slate-900 hover:bg-slate-800 text-white shadow-sm transition min-h-[44px]"
+            >
+              Ready for Practice Questions →
+            </button>
+          </div>
+        </div>
+
+        <!-- Panel 2: Interactive Multiple-Choice & Scenario Questions -->
+        <div id="panel-quiz" class="hidden space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="text-lg font-extrabold">Scenario &amp; Knowledge Check</h3>
+              <p class="text-sm text-slate-600 muted-text">
+                Select an answer for instant feedback and BTEC exam explanations. You can also change an answer to improve your score.
+              </p>
+            </div>
+            <div id="module-score-pill" class="text-xs sm:text-sm font-extrabold px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-800 subtle-surface">
+              Score: 0 / 4
+            </div>
+          </div>
+
+          <div id="questions-container" class="space-y-5">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+
+        <!-- Panel 3: Module Reflection Note for BTEC Portfolio -->
+        <div id="panel-notes" class="hidden space-y-4">
+          <div>
+            <h3 class="text-lg font-extrabold">Portfolio Reflection Note</h3>
+            <p class="text-sm text-slate-600 muted-text">
+              Summarise how this topic connects to a real sport or active leisure job role or workplace scenario. Your note appears on your printable Portfolio Report.
+            </p>
+          </div>
+
+          <div id="reflection-prompt-box" class="p-4 rounded-xl border border-slate-200 bg-slate-50 subtle-surface">
+            <!-- Dynamic prompt -->
+          </div>
+
+          <div>
+            <label for="module-reflection-textarea" class="block text-sm font-bold mb-1.5">
+              Your Reflection Note
+            </label>
+            <textarea
+              id="module-reflection-textarea"
+              rows="5"
+              placeholder="Write 2–4 sentences explaining key concepts, real examples, or how you would apply this in the industry..."
+              class="w-full p-3.5 rounded-xl border border-slate-300 bg-white text-sm leading-relaxed"
+            ></textarea>
+            <div class="mt-2 flex items-center justify-between text-xs text-slate-500 muted-text">
+              <span id="reflection-char-count">0 characters</span>
+              <span>Automatically saved to your browser</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Achievement Badges Showcase Section -->
+    <section
+      aria-label="Achievement Badges"
+      class="no-print rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm card-surface"
+    >
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold tracking-tight">
+            Learner Achievement Badges
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 muted-text">
+            Unlock badges by reviewing revision cards, answering questions accurately, and completing Unit A modules.
+          </p>
+        </div>
+      </div>
+
+      <div id="badges-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- Printable Portfolio Assessment Report View -->
+    <section
+      id="portfolio-report-section"
+      aria-label="Printable Portfolio Assessment Report"
+      class="rounded-2xl border-2 border-slate-300 bg-white p-6 sm:p-8 shadow-md card-surface print-card"
+    >
+      <div class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-slate-200">
+        <div>
+          <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-md bg-slate-900 text-white mb-2">
+            BTEC Level 3 National Foundation Diploma in Sport — Unit A
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+            Learner Portfolio &amp; Progress Summary Report
+          </h2>
+          <p id="report-generated-date" class="text-xs sm:text-sm text-slate-500 muted-text mt-1">
+            Generated: —
+          </p>
+        </div>
+
+        <div class="no-print flex items-center gap-2.5">
+          <button
+            type="button"
+            id="print-report-btn"
+            class="px-4 py-2.5 rounded-xl text-sm font-bold bg-blue-700 hover:bg-blue-800 text-white shadow-sm transition flex items-center gap-2 min-h-[44px]"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            <span>Print / Save as PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Learner Identity & Overall Metrics Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 my-5">
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 subtle-surface print-card">
+          <span class="text-xs font-bold uppercase text-slate-500 muted-text block">Learner Name</span>
+          <span id="report-learner-name" class="text-base font-extrabold mt-0.5 block">Not Entered</span>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 subtle-surface print-card">
+          <span class="text-xs font-bold uppercase text-slate-500 muted-text block">Learner ID / Group</span>
+          <span id="report-learner-id" class="text-base font-extrabold mt-0.5 block">Not Entered</span>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 subtle-surface print-card">
+          <span class="text-xs font-bold uppercase text-slate-500 muted-text block">Overall Completion</span>
+          <span id="report-overall-completion" class="text-base font-extrabold mt-0.5 block">0% (0/20)</span>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 subtle-surface print-card">
+          <span class="text-xs font-bold uppercase text-slate-500 muted-text block">Overall Quiz Accuracy</span>
+          <span id="report-overall-accuracy" class="text-base font-extrabold mt-0.5 block">—</span>
+        </div>
+      </div>
+
+      <!-- Module Breakdown Table -->
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b-2 border-slate-200 text-xs uppercase tracking-wider text-slate-500 muted-text">
+              <th class="py-2.5 pr-3">Module</th>
+              <th class="py-2.5 px-3">Revision Cards</th>
+              <th class="py-2.5 px-3">Quiz Score</th>
+              <th class="py-2.5 px-3">Mastery Status</th>
+              <th class="py-2.5 pl-3">Portfolio Reflection Note</th>
+            </tr>
+          </thead>
+          <tbody id="report-modules-tbody" class="divide-y divide-slate-200">
+            <!-- Populated dynamically via JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Earned Badges Summary in Report -->
+      <div class="mt-6 pt-4 border-t border-slate-200">
+        <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-600 muted-text mb-2">
+          Earned Badges
+        </h3>
+        <div id="report-badges-list" class="flex flex-wrap gap-2 text-xs font-bold">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- Tutor Verification Line for Portfolio Printouts -->
+      <div class="mt-6 pt-4 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-slate-600 muted-text">
+        <div>
+          <span class="font-bold">Tutor / Assessor Comment:</span>
+          <div class="mt-2 h-8 border-b border-dashed border-slate-400"></div>
+        </div>
+        <div>
+          <span class="font-bold">Assessor Signature &amp; Date:</span>
+          <div class="mt-2 h-8 border-b border-dashed border-slate-400"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="no-print border-t border-slate-200 bg-white py-5 px-4 sm:px-6 text-xs text-slate-600 card-surface">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <p>
+        <strong>BTEC Level 3 National Foundation Diploma in Sport</strong> — Unit A: Careers in the Sport and Active Leisure Industry
+      </p>
+      <p class="muted-text">
+        Accessible learner revision &amp; portfolio support tool • Progress stored locally in your browser.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * =========================================================================
+     * BTEC LEVEL 3 SPORT — UNIT A: CAREERS IN THE SPORT & ACTIVE LEISURE INDUSTRY
+     * Self-Contained Interactive Learning & Portfolio Application
+     * =========================================================================
+     */
+
+    const STORAGE_KEY = 'btec_l3_sport_unit_a_v1';
+
+    /**
+     * Five color-coded curriculum modules aligned with BTEC Level 3 Sport Unit A.
+     * Each module defines theme colors, revision cards, 4 scenario/MC questions,
+     * and a portfolio reflection prompt.
+     */
+    const MODULES = [
+      {
+        id: 'careers',
+        number: 1,
+        title: 'Careers & Job Roles',
+        shortTitle: '1. Careers & Roles',
+        subtitle: 'Coaching, teaching, fitness, management, development & pathways',
+        theme: {
+          badgeBg: 'bg-blue-100 text-blue-900 border-blue-200',
+          cardBorderActive: 'border-blue-600 ring-2 ring-blue-500/20',
+          cardBorderIdle: 'border-slate-200 hover:border-blue-400',
+          accentText: 'text-blue-700',
+          accentBg: 'bg-blue-600',
+          bannerBg: 'bg-gradient-to-r from-blue-50 via-white to-slate-50',
+          pillActive: 'bg-blue-700 text-white'
+        },
+        reflectionPrompt: 'Choose one sport or active leisure career (e.g., Sports Coach, Fitness Instructor, or Sports Development Officer). Describe its main responsibilities, key skills, and a realistic qualification/training pathway.',
+        revisionCards: [
+          {
+            id: 'm1-c1',
+            heading: 'Sports Coach & PE Teacher',
+            summary: 'Sports coaches plan and deliver training sessions to improve performance, fitness, and participation in clubs or academies. PE teachers deliver curriculum physical education in schools, assessing learning and supporting young people’s holistic development.',
+            keyPoint: 'PE teachers usually need a degree plus Qualified Teacher Status (QTS); coaches often build NGB awards (e.g., Level 1–3) alongside practical experience.'
+          },
+          {
+            id: 'm1-c2',
+            heading: 'Fitness Instructor & Personal Trainer',
+            summary: 'Fitness instructors conduct inductions, demonstrate safe gym equipment use, and run group classes. Personal trainers often work 1-to-1 or small groups, designing tailored programmes and coaching lifestyle habits.',
+            keyPoint: 'Common entry routes include Level 2 Gym Instructor and Level 3 Personal Trainer qualifications (CIMSPA aligned) plus first aid.'
+          },
+          {
+            id: 'm1-c3',
+            heading: 'Leisure Centre Manager & Sports Development Officer',
+            summary: 'Leisure centre managers oversee budgets, staffing, health & safety, and facility operations. Sports development officers design community programmes to increase participation among under-represented groups, schools, and local clubs.',
+            keyPoint: 'Management and development roles frequently value leadership experience, partnership working, and higher education or industry diplomas.'
+          },
+          {
+            id: 'm1-c4',
+            heading: 'Progression Pathways & Qualifications',
+            summary: 'Learners can progress from Level 3 BTEC Sport into Higher National Certificates/Diplomas (HNC/HND), university degrees (e.g., Sport Coaching, Sport Management), apprenticeships, or direct employment with National Governing Body (NGB) awards.',
+            keyPoint: 'Combining academic qualifications with volunteering, NGB coaching badges, and first aid makes applications stand out.'
+          }
+        ],
+        questions: [
+          {
+            id: 'm1-q1',
+            type: 'Scenario',
+            prompt: 'A local council wants to reduce inactivity among teenagers and inactive adults across three housing estates by setting up weekly multi-sport sessions with local clubs. Which role fits this work best?',
+            options: [
+              'Sports Development Officer',
+              'Lifeguard / Pool Attendant',
+              'Sports Turf Greenkeeper',
+              'Kit & Equipment Cleaner'
+            ],
+            correctIndex: 0,
+            explanation: 'Sports Development Officers plan and run community initiatives to widen participation and build partnerships with clubs, schools, and local groups.'
+          },
+          {
+            id: 'm1-q2',
+            type: 'Multiple Choice',
+            prompt: 'Which pathway is most typical if a learner wants to become a secondary school Physical Education (PE) teacher in England?',
+            options: [
+              'Only a Level 1 coaching badge and weekend volunteering',
+              'A relevant degree followed by teacher training (e.g., PGCE / SCITT) leading to QTS',
+              'A 2-day first aid certificate without further study',
+              'Opening a private gym franchise immediately after Level 2'
+            ],
+            correctIndex: 1,
+            explanation: 'Teaching PE in maintained schools requires Qualified Teacher Status (QTS), typically gained through an undergraduate degree with QTS or a degree plus a PGCE/SCITT route.'
+          },
+          {
+            id: 'm1-q3',
+            type: 'Scenario',
+            prompt: 'A newly qualified Level 2 Gym Instructor is asked to write a bespoke 12-week progressive training plan for a client training for a half-marathon. What should they keep in mind?',
+            options: [
+              'Level 2 covers safe gym inductions and standard routines; tailored 1-to-1 PT and advanced programming often sits at Level 3',
+              'Qualifications do not affect client safety or scope of practice',
+              'They should ignore the client’s health screening form',
+              'Only leisure centre managers can talk to gym members'
+            ],
+            correctIndex: 0,
+            explanation: 'Understanding qualification boundaries and scope of practice protects clients and ensures instructors work safely within their training.'
+          },
+          {
+            id: 'm1-q4',
+            type: 'Multiple Choice',
+            prompt: 'Which responsibility belongs primarily to a Leisure Centre Manager rather than a part-time gym floor assistant?',
+            options: [
+              'Wiping down weights after a set',
+              'Managing facility budgets, staffing rotas, compliance, and overall service targets',
+              'Playing in the Sunday league football match',
+              'Selling tickets at a cinema box office'
+            ],
+            correctIndex: 1,
+            explanation: 'Leisure centre managers hold operational accountability for budgets, staff management, health & safety compliance, and centre performance.'
+          }
+        ]
+      },
+      {
+        id: 'sectors',
+        number: 2,
+        title: 'Industry Sectors',
+        shortTitle: '2. Industry Sectors',
+        subtitle: 'Public, private, and voluntary/third sector aims, funding & examples',
+        theme: {
+          badgeBg: 'bg-emerald-100 text-emerald-900 border-emerald-200',
+          cardBorderActive: 'border-emerald-600 ring-2 ring-emerald-500/20',
+          cardBorderIdle: 'border-slate-200 hover:border-emerald-400',
+          accentText: 'text-emerald-700',
+          accentBg: 'bg-emerald-600',
+          bannerBg: 'bg-gradient-to-r from-emerald-50 via-white to-slate-50',
+          pillActive: 'bg-emerald-700 text-white'
+        },
+        reflectionPrompt: 'Compare two sectors in sport and active leisure (for example, a public leisure facility vs. a commercial gym chain or a charity sports trust). How do their funding and aims differ?',
+        revisionCards: [
+          {
+            id: 'm2-c1',
+            heading: 'Public Sector',
+            summary: 'Run or commissioned by local authorities (councils) or government bodies. Its main aim is public health, community wellbeing, and affordable access for all—not maximising shareholder profit.',
+            keyPoint: 'Funded mainly through taxation, council budgets, grants, and user fees; may be operated directly by councils or via leisure trusts/partnerships.'
+          },
+          {
+            id: 'm2-c2',
+            heading: 'Private (Commercial) Sector',
+            summary: 'Owned by individuals, companies, or shareholders (e.g., commercial health clubs, boutique studios, private sports academies). A primary aim is generating profit through memberships, fees, and high-quality facilities/services.',
+            keyPoint: 'Funded through customer memberships, pay-as-you-go fees, personal training, and commercial investment.'
+          },
+          {
+            id: 'm2-c3',
+            heading: 'Voluntary / Third Sector',
+            summary: 'Includes charities, community amateur sports clubs (CASCs), and social enterprises. Focuses on social impact, inclusion, youth/community support, and reinvesting any surplus back into the mission.',
+            keyPoint: 'Funded through charitable grants, fundraising, donations, sponsorships, membership fees, and volunteers.'
+          },
+          {
+            id: 'm2-c4',
+            heading: 'Cross-Sector Working',
+            summary: 'In real life, sectors overlap—for instance, a charity may partner with a council leisure centre and a private sponsor to deliver free holiday activity camps for children.',
+            keyPoint: 'In BTEC exams, always link sector type to BOTH how it is funded AND its main purpose/aims.'
+          }
+        ],
+        questions: [
+          {
+            id: 'm2-q1',
+            type: 'Multiple Choice',
+            prompt: 'What is the primary aim of a private (commercial) fitness club chain?',
+            options: [
+              'To operate without charging any membership fees',
+              'To generate profit for owners/shareholders by providing attractive facilities and services to paying customers',
+              'To collect local council tax',
+              'To replace all school PE lessons'
+            ],
+            correctIndex: 1,
+            explanation: 'Private sector organisations are commercial businesses that aim to make a profit by attracting and retaining paying members or clients.'
+          },
+          {
+            id: 'm2-q2',
+            type: 'Scenario',
+            prompt: 'A registered charity runs free inclusive football sessions for young people with disabilities, funded by National Lottery grants, donations, and volunteer coaches. Which sector is this?',
+            options: [
+              'Public sector',
+              'Private commercial sector',
+              'Voluntary / third sector',
+              'Manufacturing sector'
+            ],
+            correctIndex: 2,
+            explanation: 'Charities relying on grants, donations, and volunteers to achieve a social or community mission belong to the voluntary / third sector.'
+          },
+          {
+            id: 'm2-q3',
+            type: 'Multiple Choice',
+            prompt: 'Why might a public sector council subsidise swimming or community sports sessions for older adults or low-income families?',
+            options: [
+              'To improve public health, reduce inequalities, and widen access across the community',
+              'Because councils are forbidden from charging any fees',
+              'To distribute dividends to private shareholders',
+              'Because public facilities have unlimited budgets'
+            ],
+            correctIndex: 0,
+            explanation: 'Public sector provision prioritises community wellbeing, inclusion, and public health outcomes rather than profit.'
+          },
+          {
+            id: 'm2-q4',
+            type: 'Scenario',
+            prompt: 'A local grassroots rugby club is run by unpaid committee members and coaches, with funds coming from match fees, fundraising events, and local business sponsorship. Which sector is it?',
+            options: [
+              'Voluntary / third sector',
+              'Central government sector',
+              'Private equity sector',
+              'Healthcare regulatory sector'
+            ],
+            correctIndex: 0,
+            explanation: 'Grassroots sports clubs run by volunteers that reinvest income into the club and its members are part of the voluntary/third sector.'
+          }
+        ]
+      },
+      {
+        id: 'safeguarding',
+        number: 3,
+        title: 'Legislation & Safeguarding',
+        shortTitle: '3. Law & Safeguarding',
+        subtitle: 'Health & safety, DBS checks, safeguarding, equality, GDPR & insurance',
+        theme: {
+          badgeBg: 'bg-purple-100 text-purple-900 border-purple-200',
+          cardBorderActive: 'border-purple-600 ring-2 ring-purple-500/20',
+          cardBorderIdle: 'border-slate-200 hover:border-purple-400',
+          accentText: 'text-purple-700',
+          accentBg: 'bg-purple-600',
+          bannerBg: 'bg-gradient-to-r from-purple-50 via-white to-slate-50',
+          pillActive: 'bg-purple-700 text-white'
+        },
+        reflectionPrompt: 'Explain why safeguarding, health & safety, and data protection (GDPR) are essential in sport settings. Give one practical example of how a coach or instructor follows one of these duties.',
+        revisionCards: [
+          {
+            id: 'm3-c1',
+            heading: 'Health & Safety and Risk Assessments',
+            summary: 'Employers and staff have legal duties (such as under the Health and Safety at Work Act) to keep employees and participants safe. Risk assessments identify hazards, judge risk levels, and put control measures in place before sessions start.',
+            keyPoint: 'Checking equipment, maintaining safe floor surfaces, and having clear emergency/first aid procedures prevent injuries.'
+          },
+          {
+            id: 'm3-c2',
+            heading: 'Safeguarding & DBS Checks',
+            summary: 'Safeguarding protects children, young people, and adults at risk from abuse, neglect, and harm. Enhanced DBS (Disclosure and Barring Service) checks screen criminal record/barred list information for eligible regulated roles.',
+            keyPoint: 'A DBS check is only one part of safe recruitment—staff must also follow safeguarding policies and report concerns promptly to the Designated Safeguarding Lead.'
+          },
+          {
+            id: 'm3-c3',
+            heading: 'Equality, Inclusion & GDPR',
+            summary: 'Equality legislation (such as the Equality Act 2010) protects against discrimination and promotes fair access and reasonable adjustments. UK GDPR / Data Protection laws govern how personal data (medical forms, contact details, photos) is stored and shared securely.',
+            keyPoint: 'Never leave member medical/contact sheets unattended or share personal data without a lawful basis and consent.'
+          },
+          {
+            id: 'm3-c4',
+            heading: 'Insurance Cover',
+            summary: 'Public liability insurance covers claims if a member of the public or participant is injured or their property is damaged due to negligence; employers’ liability insurance protects employees injured at work.',
+            keyPoint: 'Valid insurance protects both the organisation/coach and participants.'
+          }
+        ],
+        questions: [
+          {
+            id: 'm3-q1',
+            type: 'Scenario',
+            prompt: 'Before an outdoor athletics session, a coach notices wet, slippery leaves on the sprint track. What is the best immediate action?',
+            options: [
+              'Start sprinting drills anyway so no time is lost',
+              'Update the session risk assessment/control measures—clear the hazard, relocate, or adapt the activity safely',
+              'Tell athletes to run faster to get off the wet surface',
+              'Ignore it because outdoor venues never need safety checks'
+            ],
+            correctIndex: 1,
+            explanation: 'Proactively managing hazards and adapting activities demonstrates strong health & safety practice and risk control.'
+          },
+          {
+            id: 'm3-q2',
+            type: 'Multiple Choice',
+            prompt: 'What is the main purpose of a Disclosure and Barring Service (DBS) check in sport?',
+            options: [
+              'To test a coach’s tactical football knowledge',
+              'To help organisations make safer recruitment decisions and check suitability to work with children or adults at risk',
+              'To replace all health and safety risk assessments',
+              'To calculate a worker’s annual holiday entitlement'
+            ],
+            correctIndex: 1,
+            explanation: 'DBS checks help screen applicants for relevant criminal history or barred status, supporting safer recruitment alongside references, training, and policies.'
+          },
+          {
+            id: 'm3-q3',
+            type: 'Scenario',
+            prompt: 'A fitness instructor keeps paper PAR-Q health questionnaires containing names, phone numbers, and medical conditions. How should these be handled under GDPR?',
+            options: [
+              'Left on the reception desk for anyone to read',
+              'Stored securely (e.g., locked cabinet or encrypted system) with access restricted to authorised staff and retained only as long as needed',
+              'Posted in a public group chat',
+              'Kept forever with no security controls'
+            ],
+            correctIndex: 1,
+            explanation: 'Data protection rules require personal and health data to be kept secure, accurate, confidential, and accessed only by authorised people.'
+          },
+          {
+            id: 'm3-q4',
+            type: 'Multiple Choice',
+            prompt: 'Which type of insurance primarily covers claims made by customers or visitors injured due to an organisation’s negligence during an activity?',
+            options: [
+              'Public liability insurance',
+              'Travel baggage insurance',
+              'Pet insurance',
+              'Vehicle road tax'
+            ],
+            correctIndex: 0,
+            explanation: 'Public liability insurance covers third-party injury or property damage claims arising from business or activity operations.'
+          }
+        ]
+      },
+      {
+        id: 'recruitment',
+        number: 4,
+        title: 'Recruitment & Selection',
+        shortTitle: '4. Recruitment',
+        subtitle: 'Job adverts, person specs, CVs, interviews, selection & equal opportunities',
+        theme: {
+          badgeBg: 'bg-amber-100 text-amber-900 border-amber-200',
+          cardBorderActive: 'border-amber-600 ring-2 ring-amber-500/20',
+          cardBorderIdle: 'border-slate-200 hover:border-amber-400',
+          accentText: 'text-amber-700',
+          accentBg: 'bg-amber-600',
+          bannerBg: 'bg-gradient-to-r from-amber-50 via-white to-slate-50',
+          pillActive: 'bg-amber-700 text-white'
+        },
+        reflectionPrompt: 'Imagine applying for a trainee sports coach or leisure attendant role. How would you tailor your CV or interview answers to match a Person Specification?',
+        revisionCards: [
+          {
+            id: 'm4-c1',
+            heading: 'Job Description vs. Person Specification',
+            summary: 'A Job Description outlines the role’s duties, reporting line, hours, and responsibilities. A Person Specification lists the qualifications, experience, skills, and personal qualities needed ("Essential" vs. "Desirable").',
+            keyPoint: 'Applicants should match evidence directly to the Essential criteria on the person specification.'
+          },
+          {
+            id: 'm4-c2',
+            heading: 'CVs & Application Forms',
+            summary: 'A CV summarises education, qualifications, work/volunteering experience, and key skills clearly and concisely. Application forms ask standardised questions so employers can compare candidates fairly.',
+            keyPoint: 'Use concrete examples (e.g., coaching hours, teamwork, customer service) rather than vague claims.'
+          },
+          {
+            id: 'm4-c3',
+            heading: 'Interviews & Practical Assessments',
+            summary: 'Sport and leisure interviews often include competency/scenario questions plus a practical task—such as leading a 10-minute warm-up or handling a customer query—to see communication and safety in action.',
+            keyPoint: 'Preparing real examples using situation, action, and result helps structure clear answers.'
+          },
+          {
+            id: 'm4-c4',
+            heading: 'Fair & Equal Opportunities Selection',
+            summary: 'Recruitment must be fair, consistent, and free from unlawful bias or discrimination, using clear scoring criteria and reasonable adjustments during interviews when needed.',
+            keyPoint: 'Asking consistent job-related questions supports fair, merit-based selection.'
+          }
+        ],
+        questions: [
+          {
+            id: 'm4-q1',
+            type: 'Multiple Choice',
+            prompt: 'What is the main difference between a Job Description and a Person Specification?',
+            options: [
+              'A Job Description lists what the job involves; a Person Specification sets out the skills, qualifications, and traits required of the applicant',
+              'A Person Specification is only used for unpaid volunteers',
+              'A Job Description is written after someone leaves a job',
+              'There is no difference between them'
+            ],
+            correctIndex: 0,
+            explanation: 'Job descriptions focus on role duties and responsibilities, while person specifications define the candidate requirements needed to do the job.'
+          },
+          {
+            id: 'm4-q2',
+            type: 'Scenario',
+            prompt: 'A leisure centre is interviewing candidates for a Junior Sports Coach role and asks each candidate to deliver a short, safe 8-minute warm-up to a small group. Why do employers use practical tasks?',
+            options: [
+              'To fill time if interviewers run out of questions',
+              'To observe real coaching communication, energy, organisation, and safety awareness',
+              'To test whether candidates can type fast on a keyboard',
+              'To avoid checking qualifications or references'
+            ],
+            correctIndex: 1,
+            explanation: 'Practical assessments let employers observe how candidates communicate, manage groups, and apply safe coaching habits in real time.'
+          },
+          {
+            id: 'm4-q3',
+            type: 'Multiple Choice',
+            prompt: 'Which practice best supports fair and equal opportunities during recruitment?',
+            options: [
+              'Judging candidates on unrelated personal traits rather than role criteria',
+              'Using clear, job-related selection criteria and offering reasonable adjustments for interview candidates who need them',
+              'Skipping interviews for applicants with familiar surnames',
+              'Changing the pass mark mid-way through for a favourite candidate'
+            ],
+            correctIndex: 1,
+            explanation: 'Consistent job-related criteria and reasonable adjustments help ensure every candidate is assessed fairly on their ability to do the role.'
+          },
+          {
+            id: 'm4-q4',
+            type: 'Scenario',
+            prompt: 'A Level 3 sport student has limited paid work history so far. What is strong evidence to include on a CV for a part-time leisure assistant role?',
+            options: [
+              'BTEC Level 3 Sport modules, sports leadership/volunteering, team reliability, customer care skills, and any first aid or NGB awards',
+              'Leaving the entire skills and experience sections blank',
+              'Exaggerating qualifications not yet achieved',
+              'Unrelated slang and text abbreviations'
+            ],
+            correctIndex: 0,
+            explanation: 'Volunteering, leadership roles, reliability, and relevant qualifications show strong transferable skills even early in a career.'
+          }
+        ]
+      },
+      {
+        id: 'contracts',
+        number: 5,
+        title: 'Employment Contracts & Terms',
+        shortTitle: '5. Contracts & Terms',
+        subtitle: 'Contract types, PAYE vs self-employed, holiday pay, notice & hours',
+        theme: {
+          badgeBg: 'bg-rose-100 text-rose-900 border-rose-200',
+          cardBorderActive: 'border-rose-600 ring-2 ring-rose-500/20',
+          cardBorderIdle: 'border-slate-200 hover:border-rose-400',
+          accentText: 'text-rose-700',
+          accentBg: 'bg-rose-600',
+          bannerBg: 'bg-gradient-to-r from-rose-50 via-white to-slate-50',
+          pillActive: 'bg-rose-700 text-white'
+        },
+        reflectionPrompt: 'Compare working on a permanent/part-time contract versus working on a zero-hours or self-employed basis in sport. What advantages and trade-offs might a worker experience?',
+        revisionCards: [
+          {
+            id: 'm5-c1',
+            heading: 'Full-Time, Part-Time & Fixed-Term Contracts',
+            summary: 'Full-time and part-time contracts set regular or agreed working hours (pro-rated benefits for part-time workers). A fixed-term contract lasts for a set period or specific project (e.g., seasonal cover or a 12-month programme).',
+            keyPoint: 'Fixed-term employees generally have the right not to be treated less favourably than comparable permanent staff.'
+          },
+          {
+            id: 'm5-c2',
+            heading: 'Zero-Hours Contracts',
+            summary: 'Under a zero-hours arrangement, an employer does not guarantee a set number of hours each week, and shifts are offered as work arises (common in event staffing, lifeguarding, or holiday camps).',
+            keyPoint: 'Flexible when extra shifts suit you, but income can fluctuate during quieter weeks or school holidays.'
+          },
+          {
+            id: 'm5-c3',
+            heading: 'PAYE Employee vs. Self-Employed',
+            summary: 'PAYE (Pay As You Earn) employees typically have income tax and National Insurance deducted through payroll and receive statutory employment rights (such as paid holiday). Self-employed coaches/PTs run their own business, invoice clients, and manage their own tax and insurance.',
+            keyPoint: 'Self-employment offers independence and multiple clients, but less guaranteed sick/holiday pay from a single client.'
+          },
+          {
+            id: 'm5-c4',
+            heading: 'Holiday Pay, Notice Periods & Working Hours',
+            summary: 'Contracts and employment law cover statutory annual leave (holiday entitlement), working hours/rest breaks, pay rates, and notice periods required when either party ends employment.',
+            keyPoint: 'Always read terms carefully before signing so you know your hours, pay, notice period, and expectations.'
+          }
+        ],
+        questions: [
+          {
+            id: 'm5-q1',
+            type: 'Scenario',
+            prompt: 'A coach is hired only for the 6-week summer holiday activity camp, with a clear start and end date. Which contract type is this?',
+            options: [
+              'Fixed-term contract',
+              'Lifetime tenure',
+              'Company share issue',
+              'Apprenticeship completion certificate'
+            ],
+            correctIndex: 0,
+            explanation: 'A fixed-term contract is set for a specific duration or project end date, such as a seasonal or temporary programme.'
+          },
+          {
+            id: 'm5-q2',
+            type: 'Multiple Choice',
+            prompt: 'What is a key feature of a zero-hours contract in sport and leisure?',
+            options: [
+              'Guaranteed 45 hours of paid overtime every single week',
+              'No guaranteed minimum hours—work is offered when needed, which provides flexibility but variable income',
+              'Automatic exemption from all workplace safety rules',
+              'No right to be paid for hours worked'
+            ],
+            correctIndex: 1,
+            explanation: 'Zero-hours arrangements do not guarantee fixed weekly hours, meaning earnings can vary depending on shift availability.'
+          },
+          {
+            id: 'm5-q3',
+            type: 'Scenario',
+            prompt: 'A personal trainer works for themselves, sets their own session times, invoices clients directly, and files their own tax return. What is their employment status?',
+            options: [
+              'Self-employed',
+              'Statutory apprentice',
+              'Local council councillor',
+              'Unpaid spectator'
+            ],
+            correctIndex: 0,
+            explanation: 'Self-employed individuals work for themselves rather than under a standard PAYE employment contract, managing their own business affairs and taxes.'
+          },
+          {
+            id: 'm5-q4',
+            type: 'Multiple Choice',
+            prompt: 'Why is a notice period included in an employment contract?',
+            options: [
+              'To set out how much advance warning is required if the employee resigns or the employer ends the contract',
+              'To decide which sports kit colour to wear on Fridays',
+              'To replace payslips',
+              'To avoid paying National Minimum Wage'
+            ],
+            correctIndex: 0,
+            explanation: 'Notice periods give both the worker and employer clear, fair advance notice when employment is ending.'
+          }
+        ]
+      }
+    ];
+
+    /**
+     * Six achievement badges awarded dynamically based on learner progress.
+     */
+    const BADGES = [
+      {
+        id: 'first-step',
+        name: 'First Step',
+        desc: 'Answer your first Unit A practice question.',
+        check: (state) => getTotalAnswered(state) >= 1
+      },
+      {
+        id: 'card-explorer',
+        name: 'Revision Explorer',
+        desc: 'Review at least 8 revision cards across the modules.',
+        check: (state) => Object.values(state.reviewedCards).filter(Boolean).length >= 8
+      },
+      {
+        id: 'sharp-shooter',
+        name: 'Sharp Shooter',
+        desc: 'Score 3/4 or 4/4 on any single module quiz.',
+        check: (state) => MODULES.some((m) => getModuleScore(state, m.id).correct >= 3)
+      },
+      {
+        id: 'reflective-pro',
+        name: 'Reflective Practitioner',
+        desc: 'Write portfolio reflection notes in at least 3 modules.',
+        check: (state) => MODULES.filter((m) => (state.reflections[m.id] || '').trim().length >= 15).length >= 3
+      },
+      {
+        id: 'unit-finisher',
+        name: 'Unit A Completer',
+        desc: 'Answer all 20 practice questions across all 5 modules.',
+        check: (state) => getTotalAnswered(state) === getTotalQuestions()
+      },
+      {
+        id: 'unit-master',
+        name: 'BTEC Unit A Master',
+        desc: 'Reach Mastered status (75%+ score & all 4 questions answered) in all 5 modules.',
+        check: (state) => MODULES.every((m) => getModuleMastery(state, m.id).level === 'Mastered')
+      }
+    ];
+
+    /**
+     * Default learner state persisted in localStorage.
+     */
+    function createDefaultState() {
+      return {
+        learnerName: '',
+        learnerId: '',
+        activeModuleId: MODULES[0].id,
+        activeSubtab: 'revision',
+        reviewedCards: {},     // { [cardId]: true }
+        answers: {},           // { [questionId]: number }
+        reflections: {},       // { [moduleId]: string }
+        accessibility: {
+          largeText: false,
+          dyslexiaMode: false,
+          highContrast: false
+        }
+      };
+    }
+
+    let appState = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        const parsed = JSON.parse(raw);
+        const def = createDefaultState();
+        const safe = parsed && typeof parsed === 'object' ? parsed : {};
+        const validModule = MODULES.some((module) => module.id === safe.activeModuleId);
+        const validSubtab = ['revision', 'quiz', 'notes'].includes(safe.activeSubtab);
+        return {
+          ...def,
+          ...safe,
+          activeModuleId: validModule ? safe.activeModuleId : def.activeModuleId,
+          activeSubtab: validSubtab ? safe.activeSubtab : def.activeSubtab,
+          learnerName: typeof safe.learnerName === 'string' ? safe.learnerName : '',
+          learnerId: typeof safe.learnerId === 'string' ? safe.learnerId : '',
+          reviewedCards: { ...def.reviewedCards, ...(safe.reviewedCards || {}) },
+          answers: { ...def.answers, ...(safe.answers || {}) },
+          reflections: { ...def.reflections, ...(safe.reflections || {}) },
+          accessibility: { ...def.accessibility, ...(safe.accessibility || {}) }
+        };
+      } catch (err) {
+        console.warn('Could not read saved state from localStorage:', err);
+        return createDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        flashSavedIndicator();
+      } catch (err) {
+        console.warn('Could not save state to localStorage:', err);
+        const indicator = document.getElementById('save-indicator');
+        if (indicator) {
+          indicator.textContent = 'Save unavailable in this browser';
+          indicator.classList.add('opacity-70');
+        }
+      }
+    }
+
+    let saveIndicatorTimeout = null;
+    function flashSavedIndicator() {
+      const el = document.getElementById('save-indicator');
+      if (!el) return;
+      el.textContent = 'Saved locally';
+      el.classList.remove('opacity-70');
+      clearTimeout(saveIndicatorTimeout);
+      saveIndicatorTimeout = setTimeout(() => {
+        el.classList.add('opacity-70');
+      }, 1500);
+    }
+
+    /* =========================================================================
+       CALCULATION & MASTERY HELPERS
+       ========================================================================= */
+
+    function getTotalQuestions() {
+      return MODULES.reduce((sum, m) => sum + m.questions.length, 0);
+    }
+
+    function getTotalAnswered(state = appState) {
+      return MODULES.reduce((sum, m) => {
+        return sum + m.questions.filter((q) => typeof state.answers[q.id] === 'number').length;
+      }, 0);
+    }
+
+    function getTotalCorrect(state = appState) {
+      return MODULES.reduce((sum, m) => {
+        return sum + m.questions.filter((q) => state.answers[q.id] === q.correctIndex).length;
+      }, 0);
+    }
+
+    function getModuleScore(state, moduleId) {
+      const mod = MODULES.find((m) => m.id === moduleId);
+      if (!mod) return { answered: 0, correct: 0, total: 0 };
+      const total = mod.questions.length;
+      const answered = mod.questions.filter((q) => typeof state.answers[q.id] === 'number').length;
+      const correct = mod.questions.filter((q) => state.answers[q.id] === q.correctIndex).length;
+      return { answered, correct, total };
+    }
+
+    function getModuleReviewedCount(state, moduleId) {
+      const mod = MODULES.find((m) => m.id === moduleId);
+      if (!mod) return { reviewed: 0, total: 0 };
+      const total = mod.revisionCards.length;
+      const reviewed = mod.revisionCards.filter((c) => Boolean(state.reviewedCards[c.id])).length;
+      return { reviewed, total };
+    }
+
+    /**
+     * Determines mastery badge status for a module:
+     * - Not Started: 0 questions answered and 0 revision cards reviewed
+     * - Mastered: all questions answered and score >= 75% (e.g., 3/4 or 4/4)
+     * - Developing: at least 50% score or some questions/cards completed
+     * - Exploring: initial engagement started
+     */
+    function getModuleMastery(state, moduleId) {
+      const { answered, correct, total } = getModuleScore(state, moduleId);
+      const { reviewed } = getModuleReviewedCount(state, moduleId);
+      const hasReflection = (state.reflections[moduleId] || '').trim().length > 0;
+
+      if (answered === 0 && reviewed === 0 && !hasReflection) {
+        return {
+          level: 'Not Started',
+          classes: 'bg-slate-100 text-slate-700 border-slate-300'
+        };
+      }
+
+      const accuracy = answered > 0 ? correct / answered : 0;
+      const fullQuizScoreRatio = total > 0 ? correct / total : 0;
+
+      if (answered === total && fullQuizScoreRatio >= 0.75) {
+        return {
+          level: 'Mastered',
+          classes: 'bg-emerald-100 text-emerald-900 border-emerald-300'
+        };
+      }
+
+      if (answered >= 2 || accuracy >= 0.5 || reviewed >= 2) {
+        return {
+          level: 'Developing',
+          classes: 'bg-amber-100 text-amber-900 border-amber-300'
+        };
+      }
+
+      return {
+        level: 'Exploring',
+        classes: 'bg-sky-100 text-sky-900 border-sky-300'
+      };
+    }
+
+    /* =========================================================================
+       ACCESSIBILITY CONTROLS
+       ========================================================================= */
+
+    function applyAccessibilitySettings() {
+      const { largeText, dyslexiaMode, highContrast } = appState.accessibility;
+
+      document.documentElement.style.setProperty('--font-scale', largeText ? '1.15' : '1');
+      document.body.classList.toggle('dyslexia-mode', Boolean(dyslexiaMode));
+      document.body.classList.toggle('high-contrast', Boolean(highContrast));
+
+      const largeBtn = document.getElementById('toggle-large-text');
+      const dysBtn = document.getElementById('toggle-dyslexia');
+      const conBtn = document.getElementById('toggle-contrast');
+
+      if (largeBtn) {
+        largeBtn.setAttribute('aria-pressed', String(Boolean(largeText)));
+        largeBtn.classList.toggle('ring-2', Boolean(largeText));
+        largeBtn.classList.toggle('ring-blue-600', Boolean(largeText));
+      }
+      if (dysBtn) {
+        dysBtn.setAttribute('aria-pressed', String(Boolean(dyslexiaMode)));
+        dysBtn.classList.toggle('ring-2', Boolean(dyslexiaMode));
+        dysBtn.classList.toggle('ring-blue-600', Boolean(dyslexiaMode));
+      }
+      if (conBtn) {
+        conBtn.setAttribute('aria-pressed', String(Boolean(highContrast)));
+        conBtn.classList.toggle('ring-2', Boolean(highContrast));
+        conBtn.classList.toggle('ring-amber-400', Boolean(highContrast));
+      }
+    }
+
+    /* =========================================================================
+       RENDER FUNCTIONS
+       ========================================================================= */
+
+    function renderAll() {
+      applyAccessibilitySettings();
+      renderProfileAndProgress();
+      renderModuleSelectorCards();
+      renderActiveModuleWorkspace();
+      renderBadges();
+      renderPortfolioReport();
+    }
+
+    function renderProfileAndProgress() {
+      const nameInput = document.getElementById('learner-name-input');
+      const idInput = document.getElementById('learner-id-input');
+
+      if (nameInput && nameInput.value !== appState.learnerName) {
+        nameInput.value = appState.learnerName;
+      }
+      if (idInput && idInput.value !== appState.learnerId) {
+        idInput.value = appState.learnerId;
+      }
+
+      const totalQ = getTotalQuestions();
+      const answered = getTotalAnswered();
+      const correct = getTotalCorrect();
+      const pct = totalQ > 0 ? Math.round((answered / totalQ) * 100) : 0;
+      const accuracyText = answered > 0 ? `${Math.round((correct / answered) * 100)}%` : '—';
+      const earnedBadges = BADGES.filter((b) => b.check(appState)).length;
+
+      document.getElementById('overall-percent').textContent = `${pct}%`;
+      document.getElementById('overall-fraction').textContent = `${answered} / ${totalQ} questions answered`;
+      document.getElementById('overall-accuracy').textContent = accuracyText;
+      document.getElementById('overall-progress-fill').style.width = `${pct}%`;
+
+      const bar = document.getElementById('overall-progress-bar');
+      bar.setAttribute('aria-valuenow', String(pct));
+
+      document.getElementById('badge-count-label').textContent = `${earnedBadges} / ${BADGES.length}`;
+    }
+
+    function renderModuleSelectorCards() {
+      const grid = document.getElementById('module-cards-grid');
+      grid.innerHTML = '';
+
+      MODULES.forEach((mod) => {
+        const isActive = mod.id === appState.activeModuleId;
+        const mastery = getModuleMastery(appState, mod.id);
+        const score = getModuleScore(appState, mod.id);
+        const cards = getModuleReviewedCount(appState, mod.id);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', String(isActive));
+        btn.className = [
+          'text-left rounded-2xl border p-4 transition flex flex-col justify-between gap-3 card-surface min-h-[142px]',
+          isActive ? mod.theme.cardBorderActive : mod.theme.cardBorderIdle
+        ].join(' ');
+
+        btn.innerHTML = `
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg border ${mod.theme.badgeBg}">
+                Module ${mod.number}
+              </span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full border ${mastery.classes}">
+                ${escapeHtml(mastery.level)}
+              </span>
+            </div>
+            <h3 class="text-sm sm:text-base font-extrabold leading-snug">
+              ${escapeHtml(mod.title)}
+            </h3>
+            <p class="text-xs text-slate-600 muted-text line-clamp-2">
+              ${escapeHtml(mod.subtitle)}
+            </p>
+          </div>
+          <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs font-bold">
+            <span class="${mod.theme.accentText}">
+              Quiz: ${score.correct}/${score.total}
+            </span>
+            <span class="text-slate-500 muted-text">
+              Cards: ${cards.reviewed}/${cards.total}
+            </span>
+          </div>
+        `;
+
+        btn.addEventListener('click', () => {
+          appState.activeModuleId = mod.id;
+          saveState();
+          renderModuleSelectorCards();
+          renderActiveModuleWorkspace();
+        });
+
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderActiveModuleWorkspace() {
+      const mod = MODULES.find((m) => m.id === appState.activeModuleId) || MODULES[0];
+      const mastery = getModuleMastery(appState, mod.id);
+      const score = getModuleScore(appState, mod.id);
+
+      // 1. Module Header Banner
+      const banner = document.getElementById('module-header-banner');
+      banner.className = `p-5 sm:p-6 border-b border-slate-200 ${mod.theme.bannerBg} card-surface`;
+      banner.innerHTML = `
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div class="space-y-1.5 max-w-3xl">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full border ${mod.theme.badgeBg}">
+                Module ${mod.number} of ${MODULES.length}
+              </span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full border ${mastery.classes}">
+                Status: ${escapeHtml(mastery.level)}
+              </span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+              ${escapeHtml(mod.title)}
+            </h2>
+            <p class="text-sm text-slate-600 muted-text">
+              ${escapeHtml(mod.subtitle)}
+            </p>
+          </div>
+
+          <div class="px-4 py-2.5 rounded-xl bg-white/90 border border-slate-200 subtle-surface text-right">
+            <span class="text-xs font-semibold text-slate-500 muted-text block">Module Score</span>
+            <span class="text-lg font-extrabold ${mod.theme.accentText}">
+              ${score.correct} / ${score.total}
+            </span>
+          </div>
+        </div>
+      `;
+
+      // 2. Subtab Active Styling
+      const subtabs = document.querySelectorAll('.subtab-btn');
+      subtabs.forEach((tab) => {
+        const sub = tab.getAttribute('data-subtab');
+        const selected = sub === appState.activeSubtab;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.className = [
+          'subtab-btn px-4 py-2.5 rounded-t-xl text-sm font-bold border-t border-x transition whitespace-nowrap min-h-[44px]',
+          selected
+            ? `bg-white border-slate-200 ${mod.theme.accentText} card-surface`
+            : 'bg-transparent border-transparent text-slate-600 hover:text-slate-900 muted-text'
+        ].join(' ');
+      });
+
+      document.getElementById('panel-revision').classList.toggle('hidden', appState.activeSubtab !== 'revision');
+      document.getElementById('panel-quiz').classList.toggle('hidden', appState.activeSubtab !== 'quiz');
+      document.getElementById('panel-notes').classList.toggle('hidden', appState.activeSubtab !== 'notes');
+
+      // 3. Render Revision Cards
+      renderRevisionCards(mod);
+
+      // 4. Render Questions
+      renderQuestions(mod);
+
+      // 5. Render Reflection Note Panel
+      renderReflectionPanel(mod);
+    }
+
+    function renderRevisionCards(mod) {
+      const container = document.getElementById('revision-cards-container');
+      const counter = document.getElementById('cards-reviewed-counter');
+      const { reviewed, total } = getModuleReviewedCount(appState, mod.id);
+
+      counter.textContent = `${reviewed} / ${total} cards reviewed`;
+      container.innerHTML = '';
+
+      mod.revisionCards.forEach((card, idx) => {
+        const isReviewed = Boolean(appState.reviewedCards[card.id]);
+        const article = document.createElement('article');
+        article.className = [
+          'rounded-2xl border p-5 flex flex-col justify-between gap-4 transition card-surface',
+          isReviewed ? 'border-emerald-300 bg-emerald-50/30' : 'border-slate-200 bg-white'
+        ].join(' ');
+
+        article.innerHTML = `
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider ${mod.theme.accentText}">
+                Revision Card ${idx + 1}
+              </span>
+              ${
+                isReviewed
+                  ? '<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900">Reviewed ✓</span>'
+                  : '<span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 subtle-surface">Unread</span>'
+              }
+            </div>
+
+            <h4 class="text-base sm:text-lg font-extrabold">
+              ${escapeHtml(card.heading)}
+            </h4>
+
+            <p class="text-sm leading-relaxed">
+              ${escapeHtml(card.summary)}
+            </p>
+
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 subtle-surface text-xs sm:text-sm">
+              <strong class="font-bold">Exam / Key Takeaway:</strong>
+              <span>${escapeHtml(card.keyPoint)}</span>
+            </div>
+          </div>
+
+          <div class="pt-1">
+            <button
+              type="button"
+              data-card-id="${card.id}"
+              aria-pressed="${String(isReviewed)}"
+              class="review-card-btn w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border transition min-h-[42px] ${
+                isReviewed
+                  ? 'bg-emerald-700 text-white border-emerald-700 hover:bg-emerald-800'
+                  : 'bg-slate-900 text-white border-slate-900 hover:bg-slate-800'
+              }"
+            >
+              ${isReviewed ? 'Reviewed (Click to Unmark)' : 'Mark Card as Reviewed'}
+            </button>
+          </div>
+        `;
+
+        container.appendChild(article);
+      });
+
+      container.querySelectorAll('.review-card-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cardId = btn.getAttribute('data-card-id');
+          appState.reviewedCards[cardId] = !appState.reviewedCards[cardId];
+          saveState();
+          renderProfileAndProgress();
+          renderModuleSelectorCards();
+          renderRevisionCards(mod);
+          renderBadges();
+          renderPortfolioReport();
+        });
+      });
+    }
+
+    function renderQuestions(mod) {
+      const container = document.getElementById('questions-container');
+      const scorePill = document.getElementById('module-score-pill');
+      const score = getModuleScore(appState, mod.id);
+
+      scorePill.textContent = `Score: ${score.correct} / ${score.total} (${score.answered} answered)`;
+      container.innerHTML = '';
+
+      mod.questions.forEach((q, qIndex) => {
+        const selectedIdx = appState.answers[q.id];
+        const hasAnswered = typeof selectedIdx === 'number';
+        const isCorrect = hasAnswered && selectedIdx === q.correctIndex;
+
+        const qCard = document.createElement('div');
+        qCard.className = 'rounded-2xl border border-slate-200 bg-slate-50/60 p-4 sm:p-5 space-y-3.5 subtle-surface';
+
+        const optionsHtml = q.options
+          .map((optText, optIndex) => {
+            const isSelected = selectedIdx === optIndex;
+            const isRightOption = optIndex === q.correctIndex;
+            const letter = ['A', 'B', 'C', 'D'][optIndex] || String(optIndex + 1);
+
+            let btnStyle = 'bg-white border-slate-300 hover:border-slate-500 text-slate-900 card-surface';
+            if (hasAnswered) {
+              if (isRightOption) {
+                btnStyle = 'bg-emerald-50 border-emerald-600 text-emerald-950 ring-1 ring-emerald-600';
+              } else if (isSelected && !isRightOption) {
+                btnStyle = 'bg-rose-50 border-rose-600 text-rose-950 ring-1 ring-rose-600';
+              } else {
+                btnStyle = 'bg-white/70 border-slate-200 text-slate-500 opacity-80 card-surface';
+              }
+            }
+
+            return `
+              <button
+                type="button"
+                data-question-id="${q.id}"
+                data-option-index="${optIndex}"
+                aria-pressed="${String(isSelected)}"
+                class="quiz-option-btn w-full text-left p-3.5 rounded-xl border text-sm font-medium transition flex items-start gap-3 min-h-[48px] ${btnStyle}"
+              >
+                <span class="w-7 h-7 rounded-lg bg-slate-100 border border-slate-300 text-slate-800 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                  ${letter}
+                </span>
+                <span class="flex-1 leading-snug">${escapeHtml(optText)}</span>
+              </button>
+            `;
+          })
+          .join('');
+
+        let feedbackHtml = '';
+        if (hasAnswered) {
+          feedbackHtml = `
+            <div
+              role="status"
+              class="p-3.5 rounded-xl border text-sm ${
+                isCorrect
+                  ? 'bg-emerald-50 border-emerald-300 text-emerald-950'
+                  : 'bg-amber-50 border-amber-300 text-amber-950'
+              }"
+            >
+              <p class="font-extrabold mb-1">
+                ${isCorrect ? '✓ Correct! Well done.' : 'Not quite — review the explanation below and try again if you wish.'}
+              </p>
+              <p class="leading-relaxed">
+                ${escapeHtml(q.explanation)}
+              </p>
+            </div>
+          `;
+        }
+
+        qCard.innerHTML = `
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="text-xs font-extrabold uppercase tracking-wider ${mod.theme.accentText}">
+              Question ${qIndex + 1} of ${mod.questions.length} • ${escapeHtml(q.type)}
+            </span>
+            ${
+              hasAnswered
+                ? `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${
+                    isCorrect ? 'bg-emerald-100 text-emerald-900' : 'bg-rose-100 text-rose-900'
+                  }">${isCorrect ? 'Correct' : 'Incorrect'}</span>`
+                : '<span class="text-xs font-semibold text-slate-500 muted-text">Unanswered</span>'
+            }
+          </div>
+
+          <p class="text-sm sm:text-base font-bold leading-snug">
+            ${escapeHtml(q.prompt)}
+          </p>
+
+          <div class="grid grid-cols-1 gap-2.5">
+            ${optionsHtml}
+          </div>
+
+          ${feedbackHtml}
+        `;
+
+        container.appendChild(qCard);
+      });
+
+      container.querySelectorAll('.quiz-option-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const qId = btn.getAttribute('data-question-id');
+          const optIdx = Number(btn.getAttribute('data-option-index'));
+          appState.answers[qId] = optIdx;
+          saveState();
+          renderProfileAndProgress();
+          renderModuleSelectorCards();
+          renderQuestions(mod);
+          renderBadges();
+          renderPortfolioReport();
+        });
+      });
+    }
+
+    function renderReflectionPanel(mod) {
+      const promptBox = document.getElementById('reflection-prompt-box');
+      promptBox.innerHTML = `
+        <span class="text-xs font-extrabold uppercase tracking-wider ${mod.theme.accentText} block mb-1">
+          Module ${mod.number} Portfolio Prompt
+        </span>
+        <p class="text-sm font-semibold leading-relaxed">
+          ${escapeHtml(mod.reflectionPrompt)}
+        </p>
+      `;
+
+      const textarea = document.getElementById('module-reflection-textarea');
+      const currentText = appState.reflections[mod.id] || '';
+      if (textarea.value !== currentText) {
+        textarea.value = currentText;
+      }
+      document.getElementById('reflection-char-count').textContent = `${currentText.length} characters`;
+    }
+
+    function renderBadges() {
+      const grid = document.getElementById('badges-grid');
+      grid.innerHTML = '';
+
+      BADGES.forEach((badge) => {
+        const unlocked = badge.check(appState);
+        const card = document.createElement('div');
+        card.className = [
+          'rounded-2xl border p-4 flex items-start gap-3.5 transition card-surface',
+          unlocked
+            ? 'border-amber-300 bg-amber-50/50'
+            : 'border-slate-200 bg-slate-50/70 opacity-75 subtle-surface'
+        ].join(' ');
+
+        card.innerHTML = `
+          <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 font-extrabold text-lg ${
+            unlocked
+              ? 'bg-amber-400 text-slate-950 shadow-sm'
+              : 'bg-slate-200 text-slate-500'
+          }" aria-hidden="true">
+            ${unlocked ? '★' : '☆'}
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 class="text-sm font-extrabold">${escapeHtml(badge.name)}</h3>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${
+                unlocked
+                  ? 'bg-emerald-100 text-emerald-900'
+                  : 'bg-slate-200 text-slate-600'
+              }">
+                ${unlocked ? 'Unlocked' : 'Locked'}
+              </span>
+            </div>
+            <p class="text-xs text-slate-600 muted-text mt-1 leading-relaxed">
+              ${escapeHtml(badge.desc)}
+            </p>
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+    }
+
+    function renderPortfolioReport() {
+      const totalQ = getTotalQuestions();
+      const answered = getTotalAnswered();
+      const correct = getTotalCorrect();
+      const pct = totalQ > 0 ? Math.round((answered / totalQ) * 100) : 0;
+      const accuracyText = answered > 0 ? `${Math.round((correct / answered) * 100)}%` : 'No answers yet';
+
+      document.getElementById('report-learner-name').textContent =
+        appState.learnerName.trim() || 'Not Entered';
+      document.getElementById('report-learner-id').textContent =
+        appState.learnerId.trim() || 'Not Entered';
+      document.getElementById('report-overall-completion').textContent =
+        `${pct}% (${answered}/${totalQ} questions)`;
+      document.getElementById('report-overall-accuracy').textContent = accuracyText;
+      document.getElementById('report-generated-date').textContent =
+        `Report Date: ${new Date().toLocaleDateString('en-GB', {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric'
+        })}`;
+
+      const tbody = document.getElementById('report-modules-tbody');
+      tbody.innerHTML = '';
+
+      MODULES.forEach((mod) => {
+        const score = getModuleScore(appState, mod.id);
+        const cards = getModuleReviewedCount(appState, mod.id);
+        const mastery = getModuleMastery(appState, mod.id);
+        const note = (appState.reflections[mod.id] || '').trim();
+
+        const tr = document.createElement('tr');
+        tr.className = 'align-top';
+        tr.innerHTML = `
+          <td class="py-3 pr-3 font-bold">
+            <span class="text-xs font-extrabold ${mod.theme.accentText} block">Module ${mod.number}</span>
+            <span>${escapeHtml(mod.title)}</span>
+          </td>
+          <td class="py-3 px-3 whitespace-nowrap font-semibold">
+            ${cards.reviewed} / ${cards.total}
+          </td>
+          <td class="py-3 px-3 whitespace-nowrap font-semibold">
+            ${score.correct} / ${score.total}
+            <span class="text-xs text-slate-500 muted-text block">(${score.answered} answered)</span>
+          </td>
+          <td class="py-3 px-3 whitespace-nowrap">
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border ${mastery.classes}">
+              ${escapeHtml(mastery.level)}
+            </span>
+          </td>
+          <td class="py-3 pl-3 text-xs sm:text-sm leading-relaxed">
+            ${
+              note
+                ? escapeHtml(note)
+                : '<span class="italic text-slate-400 muted-text">No reflection note recorded yet.</span>'
+            }
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const badgesContainer = document.getElementById('report-badges-list');
+      const unlockedBadges = BADGES.filter((b) => b.check(appState));
+      if (unlockedBadges.length === 0) {
+        badgesContainer.innerHTML = '<span class="text-slate-500 muted-text italic font-normal">No badges unlocked yet.</span>';
+      } else {
+        badgesContainer.innerHTML = unlockedBadges
+          .map(
+            (b) => `<span class="px-3 py-1 rounded-full bg-amber-100 text-amber-950 border border-amber-300">★ ${escapeHtml(b.name)}</span>`
+          )
+          .join('');
+      }
+    }
+
+    /* =========================================================================
+       EVENT LISTENERS & INITIALIZATION
+       ========================================================================= */
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function bindEvents() {
+      // Learner profile inputs
+      document.getElementById('learner-name-input').addEventListener('input', (e) => {
+        appState.learnerName = e.target.value;
+        saveState();
+        renderPortfolioReport();
+      });
+
+      document.getElementById('learner-id-input').addEventListener('input', (e) => {
+        appState.learnerId = e.target.value;
+        saveState();
+        renderPortfolioReport();
+      });
+
+      // Accessibility toggles
+      document.getElementById('toggle-large-text').addEventListener('click', () => {
+        appState.accessibility.largeText = !appState.accessibility.largeText;
+        saveState();
+        applyAccessibilitySettings();
+      });
+
+      document.getElementById('toggle-dyslexia').addEventListener('click', () => {
+        appState.accessibility.dyslexiaMode = !appState.accessibility.dyslexiaMode;
+        saveState();
+        applyAccessibilitySettings();
+      });
+
+      document.getElementById('toggle-contrast').addEventListener('click', () => {
+        appState.accessibility.highContrast = !appState.accessibility.highContrast;
+        saveState();
+        applyAccessibilitySettings();
+      });
+
+      // Subtab switching
+      document.querySelectorAll('.subtab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          appState.activeSubtab = btn.getAttribute('data-subtab');
+          saveState();
+          renderActiveModuleWorkspace();
+        });
+      });
+
+      // Jump from revision cards to practice questions
+      document.getElementById('go-to-quiz-btn').addEventListener('click', () => {
+        appState.activeSubtab = 'quiz';
+        saveState();
+        renderActiveModuleWorkspace();
+        document.getElementById('active-module-workspace').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      // Module reflection textarea
+      document.getElementById('module-reflection-textarea').addEventListener('input', (e) => {
+        const modId = appState.activeModuleId;
+        appState.reflections[modId] = e.target.value;
+        document.getElementById('reflection-char-count').textContent = `${e.target.value.length} characters`;
+        saveState();
+        renderModuleSelectorCards();
+        renderBadges();
+        renderPortfolioReport();
+      });
+
+      // Scroll to portfolio report & print actions
+      document.getElementById('open-report-btn').addEventListener('click', () => {
+        renderPortfolioReport();
+        document.getElementById('portfolio-report-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      document.getElementById('print-report-btn').addEventListener('click', () => {
+        renderPortfolioReport();
+        window.print();
+      });
+
+      // Reset progress inline confirmation flow
+      const resetBar = document.getElementById('reset-confirm-bar');
+      document.getElementById('reset-progress-btn').addEventListener('click', () => {
+        resetBar.classList.toggle('hidden');
+      });
+
+      document.getElementById('cancel-reset-btn').addEventListener('click', () => {
+        resetBar.classList.add('hidden');
+      });
+
+      document.getElementById('confirm-reset-btn').addEventListener('click', () => {
+        const preservedAccessibility = { ...appState.accessibility };
+        appState = createDefaultState();
+        appState.accessibility = preservedAccessibility;
+        saveState();
+        resetBar.classList.add('hidden');
+        renderAll();
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      bindEvents();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
